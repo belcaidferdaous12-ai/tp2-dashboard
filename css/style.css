@@ -1,0 +1,11 @@
+:root {
+  --couleur-erreur: #b00020;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid var(--couleur-erreur);
+}
+
+.erreur {
+  color: var(--couleur-erreur);
+}
