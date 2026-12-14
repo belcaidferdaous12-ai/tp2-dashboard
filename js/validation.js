@@ -74,3 +74,14 @@ if (formInscription) {
     }
   });
 }
+/* Bonus : validation dès que l'utilisateur quitte le champ */
+const regles = {
+  nom: (c) => c.value.trim().length >= 2 ? "" : "Le nom doit contenir au moins 2 caractères",
+  email: (c) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim()) ? "" : "Adresse e-mail invalide",
+  mdp: (c) => c.value.length >= 8 && /\d/.test(c.value) ? "" : "8 caractères minimum, dont un chiffre",
+  confirmation: (c) => c.value === document.querySelector("#mdp").value ? "" : "Les mots de passe ne correspondent pas"
+};
+
+document.querySelectorAll("form input").forEach((champ) => {
+  champ.addEventListener("blur", () => verifier(champ, regles[champ.id](champ)));
+});
